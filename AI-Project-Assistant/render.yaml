@@ -1,0 +1,19 @@
+# Render.com deployment configuration
+# This file tells Render how to build and run your Electronics AI Assistant
+
+services:
+  - type: web
+    name: electronics-ai-assistant
+    runtime: python39
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn app:app"
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.9"
+      - key: HUGGINGFACE_API_KEY
+        scope: runtime
+        sync: false
+      - key: FLASK_ENV
+        value: "production"
+
+databases: []
